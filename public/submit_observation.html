@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submit an Observation</title>
+  <link rel="stylesheet" href="./css/stylesheet.css">
+</head>
+<body>
+  <h1>Submit an Observation</h1>
+    <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="submit_observation.html" class="active">Submit</a></li>
+      <li><a href="search_observations.html">Search Observations</a></li>
+      <li><a href="view_observation.html">Identify</a></li>
+      <li><a href="export.html">Export Data</a></li>
+      <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
+      <li ><a href="register.html" class="bubble">Register</a></li>
+    </ul>
+  </nav>
+  <!-- NONE OF THESE DO ANYTHING ... For now -->
+    <fieldset>
+      <legend>General Information (all observations)</legend>
+      <p>
+        <label for="photo_url">Photo URL:</label>
+        <input type="url" id="photo_url" name="photo_url">
+      </p>
+      <p>
+        <label for="latitude">Latitude:</label>
+        <input type="number" id="latitude" name="latitude" step="any" min="-90" max="90" required>
+      </p>
+      <p>
+        <label for="longitude">Longitude:</label>
+        <input type="number" id="longitude" name="longitude" step="any" min="-180" max="180" required>
+      </p>
+      <p>
+        <label for="obs_date">Date observed:</label>
+        <input type="date" id="obs_date" name="obs_date" required>
+      </p>
+      <p>
+        Category:
+        <label><input type="radio" name="category" value="Biological" required> Biological</label>
+        <label><input type="radio" name="category" value="Environmental"> Environmental</label>
+      </p>
+    </fieldset>
+
+<!-- Form for Biological Observations -->
+  <fieldset id="bio_section" hidden>
+  <legend>Biological Observation</legend>
+      <p>
+        <label for="notes">Notes:</label><br>
+        <textarea id="notes" name="notes" rows="4" cols="50"></textarea>
+      </p>
+      <!-- Subject-->
+      <p>
+        <strong>Subject</strong><br>
+        <label for="taxa_1">Proposed taxon:</label>
+        <input type="text" id="taxa_1" class="taxa-input" list="taxa_list"
+              placeholder="Start typing a name...">
+      </p>
+    </fieldset>
+
+<fieldset id="env_section" hidden>
+  <legend>Environmental Observation</legend>
+      <p><em>At least one metric must be provided; the others may be left blank.</em></p>
+      <p>
+        <label for="soil">Soil metrics:</label><br>
+        <textarea id="soil" name="soil_metrics"></textarea>
+      </p>
+      <p>
+        <label for="water">Water metrics:</label><br>
+        <textarea id="water" name="water_metrics"></textarea>
+      </p>
+      <p>
+        <label for="atmos">Atmospheric metrics:</label><br>
+        <textarea id="atmos" name="atmospheric_metrics"></textarea>
+      </p>
+      <p>
+        <label for="rain">Rain gauge metrics:</label><br>
+        <textarea id="rain" name="rain_gauge_metrics"></textarea>
+      </p>
+    </fieldset>
+    <p>
+      <button type="submit">Submit Observation</button>
+      <button type="reset">Clear Form</button>
+    </p>
+  </form>
+  <script src="./js/form-toggle.js"></script> <!-- js to toggle bio or env observation -->
+</body>
+</html>

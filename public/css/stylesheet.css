@@ -1,0 +1,54 @@
+
+/* The navigation bar */
+nav{
+    margin-bottom: 24px;
+}
+
+ul {
+  display: flex;
+  align-items: center; 
+  background-color: #333333;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  height: 50px; 
+}
+
+ul li {
+  float: left;
+}
+
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background-color: #00ba3e; 
+}
+
+ul li a.active {
+    border-bottom: 3px solid #008CBA;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+ul li a.bubble {
+  background-color: #555555; 
+  border-radius: 20px;       
+  padding: 8px 16px;         
+  margin: 0 6px;             
+}
+
+ul li a.bubble:hover {
+  background-color: #00ba3e; 
+}
+
+ul li.right-side {
+  margin-left: auto;
+}

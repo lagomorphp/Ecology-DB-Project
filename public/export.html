@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Export Data</title>
+  <link rel="stylesheet" href="./css/stylesheet.css">
+</head>
+<body>
+  <h1>Export Observation Data</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="submit_observation.html">Submit</a></li>
+      <li><a href="search_observations.html">Search Observations</a></li>
+      <li><a href="view_observation.html">Identify</a></li>
+      <li><a href="export.html" class="active">Export Data</a></li>
+      <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
+      <li ><a href="register.html" class="bubble">Register</a></li>
+    </ul>
+  </nav>
+    <fieldset>
+      <legend>Filters (leave blank to export everything)</legend>
+      <p>
+        <label for="category">Category:</label>
+        <select id="category" name="category">
+          <option value="">Any</option>
+          <option value="Biological">Biological</option>
+          <option value="Environmental">Environmental</option>
+        </select>
+      </p>
+      <p>
+        <label for="date_from">Date from:</label>
+        <input type="date" id="date_from" name="date_from">
+        <label for="date_to">to:</label>
+        <input type="date" id="date_to" name="date_to">
+      </p>
+      <p>
+        Latitude range:
+        <input type="number" name="lat_min" step="any" placeholder="min" min="-90" max="90">
+        to
+        <input type="number" name="lat_max" step="any" placeholder="max" min="-90" max="90">
+      </p>
+      <p>
+        Longitude range:
+        <input type="number" name="lon_min" step="any" placeholder="min" min="-180" max="180">
+        to
+        <input type="number" name="lon_max" step="any" placeholder="max" min="-180" max="180">
+      </p>
+      <p>
+        <label for="taxa">Taxon (scientific or common name):</label>
+        <input type="text" id="taxa" name="taxa">
+      </p>
+
+    </fieldset>
+
+    <fieldset>
+      <legend>Export Options</legend>
+      <p>
+        Format:
+        <label><input type="radio" name="format" value="csv" checked> CSV</label>
+        <label><input type="radio" name="format" value="json"> JSON</label>
+      </p>
+    </fieldset>
+
+    <p><button type="submit">Export</button></p>
+  </form>
+</body>
+
+</html>
