@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,13 +12,13 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="submit_observation.html" class="active">Submit</a></li>
       <li><a href="search_observations.html">Search Observations</a></li>
-      <li><a href="view_observation.html">Identify</a></li>
+      
       <li><a href="export.html">Export Data</a></li>
       <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
       <li ><a href="register.html" class="bubble">Register</a></li>
     </ul>
   </nav>
-  <!-- NONE OF THESE DO ANYTHING ... For now -->
+  <form id="obs_form">
     <fieldset>
       <legend>General Information (all observations)</legend>
       <p>
@@ -56,7 +56,12 @@
         <strong>Subject</strong><br>
         <label for="taxa_1">Proposed taxon:</label>
         <input type="text" id="taxa_1" class="taxa-input" list="taxa_list"
-              placeholder="Start typing a name...">
+              placeholder="Start typing a name..." autocomplete="off">
+        <datalist id="taxa_list"></datalist>
+      </p>
+      <p>
+        <label for="life_stage">Life stage (optional):</label>
+        <input type="text" id="life_stage" name="life_stage" maxlength="30" placeholder="Adult, Juvenile, Flowering...">
       </p>
     </fieldset>
 
@@ -65,26 +70,29 @@
       <p><em>At least one metric must be provided; the others may be left blank.</em></p>
       <p>
         <label for="soil">Soil metrics:</label><br>
-        <textarea id="soil" name="soil_metrics"></textarea>
+        <textarea id="soil" name="soil_metrics" placeholder="pH: 6.8&#10;salinity: 0.2"></textarea>
       </p>
       <p>
         <label for="water">Water metrics:</label><br>
-        <textarea id="water" name="water_metrics"></textarea>
+        <textarea id="water" name="water_metrics" placeholder="pH: 7.2&#10;temperature: 15"></textarea>
       </p>
       <p>
         <label for="atmos">Atmospheric metrics:</label><br>
-        <textarea id="atmos" name="atmospheric_metrics"></textarea>
+        <textarea id="atmos" name="atmospheric_metrics" placeholder="humidity: 65&#10;temperature: 22"></textarea>
       </p>
       <p>
         <label for="rain">Rain gauge metrics:</label><br>
-        <textarea id="rain" name="rain_gauge_metrics"></textarea>
+        <textarea id="rain" name="rain_gauge_metrics" placeholder="intensity: 5.2&#10;length: 45"></textarea>
       </p>
     </fieldset>
+    <p id="msg"></p> <!-- ADDED: submit.js shows success/error messages here -->
     <p>
       <button type="submit">Submit Observation</button>
       <button type="reset">Clear Form</button>
     </p>
   </form>
-  <script src="./js/form-toggle.js"></script> <!-- js to toggle bio or env observation -->
+  <script src="./js/common.js"></script>
+  <script src="./js/form-toggle.js"></script> <!-- shows/hides the Biological or Environmental section when a category is picked -->
+  <script src="./js/submit.js"></script>
 </body>
 </html>

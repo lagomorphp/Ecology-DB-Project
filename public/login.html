@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -13,12 +13,13 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="submit_observation.html">Submit</a></li>
       <li><a href="search_observations.html">Search Observations</a></li>
-      <li><a href="view_observation.html">Identify</a></li>
+      
       <li><a href="export.html">Export Data</a></li>
       <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
       <li ><a href="register.html" class="bubble">Register</a></li>
     </ul>
   </nav>
+  <form id="auth_form" data-mode="login">
     <p>
       <label for="username">Username:</label>
       <input type="text" id="username" name="username" required>
@@ -29,6 +30,9 @@
     </p>
     <p><button type="submit">Log In</button></p>
   </form>
+  <p id="msg"></p>
   <p>No account? <a href="register.html">Register</a></p>
+<script src="./js/common.js"></script>
+  <script src="./js/auth.js"></script>
 </body>
 </html>

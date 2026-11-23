@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -13,12 +13,13 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="submit_observation.html">Submit</a></li>
       <li><a href="search_observations.html">Search Observations</a></li>
-      <li><a href="view_observation.html">Identify</a></li>
+      
       <li><a href="export.html" class="active">Export Data</a></li>
       <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
       <li ><a href="register.html" class="bubble">Register</a></li>
     </ul>
   </nav>
+  <form action="/api/export" method="get">
     <fieldset>
       <legend>Filters (leave blank to export everything)</legend>
       <p>
@@ -65,6 +66,7 @@
 
     <p><button type="submit">Export</button></p>
   </form>
+<script src="./js/common.js"></script>
 </body>
 
 </html>

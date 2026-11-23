@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -9,57 +9,55 @@
   <h1>Observation Details</h1>
   <nav>
     <ul>
-      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><a href="submit_observation.html">Submit</a></li>
       <li><a href="search_observations.html">Search Observations</a></li>
-      <li><a href="view_observation.html">Identify</a></li>
       <li><a href="export.html">Export Data</a></li>
       <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
       <li><a href="register.html" class="bubble">Register</a></li>
     </ul>
   </nav>
+  <p id="load_msg"></p> <!-- ADDED: view.js shows "Observation not found." (or other load errors) here -->
   <h2>General Information</h2>
-  <table border="1">
-    <tr><th>Observation ID</th><td>1</td></tr>
-    <tr><th>Category</th><td>Biological</td></tr>
-    <tr><th>Date</th><td>2026-11-05</td></tr>
-    <tr><th>Latitude</th><td>123.0001</td></tr>
-    <tr><th>Longitude</th><td>-123.0001</td></tr>
-    <tr><th>Submitted by</th><td>username123</td></tr>
-    <tr><th>Photo</th><td><img src="photo_placeholder.jpg" alt="Observation photo" width="300"></td></tr>
-    <tr><th>Notes</th><td>I think it's a squirrel.</td></tr>
-  </table>
+  <table border="1" id="general"></table>
+  <!-- NEW: Edit / Delete buttons. view.js shows this block only to the observation's owner or an Administrator -->
+  <p id="owner_tools" hidden>
+    <a id="edit_link" href="edit_observation.html">Edit this observation</a> <!-- view.js sets the real link (with ?id=...) -->
+    <button type="button" id="delete_btn">Delete this observation</button> <!-- view.js asks "are you sure?" then deletes -->
+  </p>
 
-  <h2>Subjects and Community Votes</h2>
-  <table border="1">
-    <thead>
-      <tr>
-        <th>Subject ID</th>
-        <th>Proposed Taxon</th>
-        <th>Votes</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>1</td>
-        <td>Sciurus carolinensis</td>
-        <td>5</td>
-      </tr>
-    </tbody>
-  </table>
+  <div id="env_only" hidden>
+    <h2>Environmental Metrics</h2>
+    <table border="1" id="env"></table> <!-- filled in by view.js with the soil/water/atmospheric/rain gauge metrics -->
+  </div>
 
-  <h2>Cast Your Vote</h2>
-    <input type="hidden" name="observation_id" value="1">
-    <p>
-      <label for="proposed_taxa">Proposed taxon:</label>
-      <select id="proposed_taxa" name="proposed_taxa_id" required>
-        <option value="">-- Select taxon --</option>
-        <option value="1">Sciurus carolinensis (Eastern Gray Squirrel)</option>
-        <option value="2">Sciurus vulgaris (Eurasian Red Squirrel)</option>
-      </select>
-    </p>
-    <p><button type="submit">Submit Vote</button></p>
-  </form>
+  <div id="bio_only" hidden>
+    <h2>Community Votes</h2>
+    <p id="consensus"></p> <!-- view.js shows the current winning taxon here (or "No votes yet.") -->
+    <table border="1" id="votes"> <!-- CHANGED: vote counts now come from the database -->
+      <thead><tr><th>Proposed Taxon</th><th>Votes</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Cast Your Vote</h2>
+    <form id="vote_form">
+      <p>
+        <label for="proposed_taxa">Proposed taxon:</label>
+        <input type="text" id="proposed_taxa" list="taxa_list" placeholder="Start typing a name..." autocomplete="off" required> <!-- CHANGED: was a hard-coded <select>; now a text box with autocomplete suggestions from the TAXA table -->
+        <datalist id="taxa_list"></datalist> <!-- empty list of suggestions; common.js fills it as the user types -->
+      </p>
+      <p>
+        <label for="life_stage">Life stage (optional):</label>
+        <input type="text" id="life_stage" maxlength="30"> <!-- ADDED: optional life stage for the vote -->
+      </p>
+      <p><button type="submit">Submit Vote</button></p>
+    </form>
+    <p id="vote_msg"></p> <!-- ADDED: view.js shows "Vote recorded!" or an error here -->
+    <!-- ADDED: lets a logged in user take back their own vote; view.js hides it when nobody is logged in -->
+    <p><button type="button" id="remove_vote" hidden>Remove my vote</button></p>
+  </div>
   <p><a href="search_observations.html">Back to Search</a></p>
+  <script src="./js/common.js"></script>
+  <script src="./js/view.js"></script>
 </body>
 </html>
