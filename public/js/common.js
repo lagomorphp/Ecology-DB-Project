@@ -23,7 +23,7 @@ async function initNav() {
     if (!user) return; // not logged in, so leave the nav bar as is
     // a1 = the Log In link; a2 = the link in the NEXT <li> (the Register link)
     const a1 = right.querySelector('a'), a2 = right.nextElementSibling.querySelector('a');
-    a1.textContent = user.username; a1.href = 'index.html'; // show the username and send the click to the home page
+    a1.textContent = user.username; a1.href = 'account.html'; // show the username and send the click to the account page
     a2.textContent = 'Log Out'; a2.href = '#'; // turn Register into Log Out (href '#' so it doesn't go anywhere by itself)
     a2.addEventListener('click', async e => { // when Log Out is clicked ->
       e.preventDefault(); // don't follow the '#' link

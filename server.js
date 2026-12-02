@@ -80,6 +80,22 @@ app.post('/api/login', wrap(async(req, res) => {
 app.post('/api/logout', (req, res) => req.session.destroy(() => res.json({ok: true})));
 app.get('/api/me', (req, res) => res.json ({ user: req.session.user || null }));
 
+// --------------- 12/1/2026, handling password changes
+app.post('/api/change-password', requireLogin, wrap(async (req, res) => {
+    const { current_password, new_password } = req.body;
+    if (!current_password || !new_password || new_password.length < 8)
+        return res.status(400).json({error: 'Current password and a new password of at least 8 characters are required.'});
+    const [[u]] = await pool.query('SELECT Password_hash FROM `USER` WHERE User_ID = ?', [req.session.user.id]);
+    if (!u) return res.status(404).json({error: 'User not found.'});
+    if (!(await bcrypt.compare(current_password, u.Password_hash)))
+        return res.status(401).json({error: 'Current password is incorrect.'});
+    if (current_password === new_password)
+        return res.status(400).json({error: 'New password must be different from the current password.'});
+    const hash = await bcrypt.hash(new_password, 10);
+    await pool.query('UPDATE `USER` SET Password_hash = ? WHERE User_ID = ?', [hash, req.session.user.id]);
+    res.json({ok: true});
+}));
+
 // ------- Taxa GET reqs ------------------
 // so for searching for and returning taxa options
 app.get('/api/taxa', wrap(async (req, res) => {
