@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Account</title>
+  <link rel="stylesheet" href="./css/stylesheet.css">
+</head>
+<body>
+  <h1>My Account</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="submit_observation.html">Submit</a></li>
+      <li><a href="search_observations.html">Search Observations</a></li>
+      
+      <li><a href="export.html">Export Data</a></li>
+      <li class="right-side"><a href="login.html" class="bubble">Log In</a></li>
+      <li ><a href="register.html" class="bubble">Register</a></li>
+    </ul>
+  </nav>
+
+  <h2>Change Password</h2>
+  <form id="password_form">
+    <p>
+        <label for="current_password">Current Password:</label>
+            <input type="password" id="current_password" name="current_password" required></p>
+    </p>
+    
+    <p>
+        <label for="new_password">New Password:</label>
+            <input type="password" id="new_password" name="new_password" minlength="8" required>
+    </p>
+
+    <p>
+        <label for="confirm_password">Confirm New Password:</label>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="8" required>
+    </p>
+
+    <p><button type="submit">Change Password</button></p>
+
+  </form>
+<p id="msg"></p>
+<script src="./js/common.js"></script>
+<script src="./js/account.js"></script>
+</body>
+</html>
